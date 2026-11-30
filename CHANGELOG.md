@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.7.0-beta] - 2026-11-30
+
+Beta / prerelease. See [release notes](docs/release-notes/v0.7.0-beta.md).
+
 ### Added
 - **In-app updater.** A daily check (can be turned off) with stable and beta channels. The
   Windows download updates from the tray menu, installing only newer releases signed with the

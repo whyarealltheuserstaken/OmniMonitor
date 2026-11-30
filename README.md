@@ -68,7 +68,13 @@ AI tools. OmniMonitor copies **no code, text, icons or images** from it. Everyth
 Python re-implementation of the ideas. See [docs/inspiration-notes.md](docs/inspiration-notes.md)
 for what we adopted, what we built differently and why.
 
-## What's new in 0.6.1-beta
+## What's new in 0.7.0-beta
+
+Adds an in-app updater (one click on the Windows download, a download link elsewhere) and fixes
+typing API keys into the Windows download. From 0.6.1-beta or older, install this one by hand.
+See the [release notes](docs/release-notes/v0.7.0-beta.md).
+
+### Earlier: 0.6.1-beta
 
 Fixes alerts that repeated in 0.6.0-beta. Adds run-out estimates for plan limits, "limit reset"
 notices, and optional alerts to ntfy, Discord, Slack or a webhook (not yet tried against a real
@@ -508,13 +514,6 @@ to defaults and shows the error in the menu. See [`config.example.json`](config.
 | `notify_thresholds` | `[80, 95]` | alert when this % of a limit is **used** (once per limit window) |
 | `notify_on_reset` | `true` | alert when the Grok week starts over, or when another limit you were warned about resets |
 | `notify_on_pace` | `false` | alert when a limit is on pace to run out before it resets (an estimate; only for limits whose length is known) |
-
-**Alerts on your phone or in chat (optional, not yet tried against a real service):** run
-`omnimonitor secrets set OMNIMONITOR_ALERT_WEBHOOK` and paste an `https://` address: an ntfy
-topic (`ntfy+https://…` for your own ntfy server), a Discord or Slack webhook, or any endpoint
-that accepts JSON `{"app", "title", "body"}`. Then `omnimonitor notify-test`. The address is
-stored like an API key, and only each alert's title and text are sent (budget alerts include
-the dollar amounts).
 | `icon_style` | `"ring"` | `ring`, `pie`, `bar` or `number` |
 | `icon_value` | `"remaining"` | number on the icon: `remaining` or `used` (color always follows what's left) |
 | `theme` | `"dark"` | `dark`, `light` or `auto` (follows the OS) |
@@ -531,6 +530,13 @@ the dollar amounts).
 | `moonshot_region` | `"global"` | `global` (api.moonshot.ai, USD) or `cn` (api.moonshot.cn, CNY) |
 | `github_username` / `copilot_premium_allowance` | `""` / `0` | for the Copilot premium-request API; the % is shown only if you enter your plan's monthly allowance |
 | `xai_team_id` / `cursor_email` | `""` | xAI team id for the balance call; your row in the Cursor team spend list |
+
+**Alerts on your phone or in chat (optional, not yet tried against a real service):** run
+`omnimonitor secrets set OMNIMONITOR_ALERT_WEBHOOK` and paste an `https://` address: an ntfy
+topic (`ntfy+https://…` for your own ntfy server), a Discord or Slack webhook, or any endpoint
+that accepts JSON `{"app", "title", "body"}`. Then `omnimonitor notify-test`. The address is
+stored like an API key, and only each alert's title and text are sent (budget alerts include
+the dollar amounts).
 
 **API keys never go in `config.json`.** Set them as environment variables or with
 `omnimonitor secrets set NAME` (stored in the encrypted vault; without a system keychain, in
