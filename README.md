@@ -535,6 +535,8 @@ the dollar amounts).
 **API keys never go in `config.json`.** Set them as environment variables or with
 `omnimonitor secrets set NAME` (stored in the encrypted vault; without a system keychain, in
 an owner-only `secrets.json` next to the config, which is ignored if other users can read it).
+With the Windows download, run `.\omnimonitor.exe secrets set NAME`: it opens a small window of
+its own to paste into (input hidden). It doesn't read keys from your terminal.
 Variables: `ANTHROPIC_ADMIN_KEY`,
 `OPENAI_ADMIN_KEY`, `XAI_MANAGEMENT_KEY` (+ `XAI_TEAM_ID`), `DEEPSEEK_API_KEY`,
 `MOONSHOT_API_KEY`, `GITHUB_COPILOT_TOKEN` (or `GITHUB_TOKEN`), `CURSOR_ADMIN_KEY`,

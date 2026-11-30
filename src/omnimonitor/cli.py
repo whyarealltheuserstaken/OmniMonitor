@@ -384,17 +384,30 @@ def cmd_secrets(args) -> int:
         ok = apikeys.unset_secret(args.name)
         print("Removed %s." % args.name if ok else "%s was not set." % args.name)
         return 0
+    if args.name not in apikeys.allowed_names():  # say so before asking for the key
+        print("Not saved: unknown key name %r (allowed: %s)"
+              % (args.name, ", ".join(apikeys.allowed_names())), file=sys.stderr)
+        return 2
+    from omnimonitor import secret_window
+    if secret_window.needed(sys.stdin):
+        return secret_window.run(lambda: _set_secret(args.name, typed=True))
+    return _set_secret(args.name, typed=sys.stdin is None or sys.stdin.isatty())
+
+
+def _set_secret(name: str, typed: bool) -> int:
     import getpass
+
+    from omnimonitor import apikeys
     try:
-        value = getpass.getpass("Paste %s (input hidden): " % args.name) if sys.stdin.isatty() \
+        value = getpass.getpass("Paste %s (input hidden): " % name) if typed \
             else sys.stdin.readline()
-        path = apikeys.set_secret(args.name, value)
+        path = apikeys.set_secret(name, value)
     except (ValueError, EOFError, KeyboardInterrupt) as e:
-        print("Not saved: %s" % (e or "cancelled"), file=sys.stderr)
+        print("Not saved: %s" % (str(e) or "cancelled"), file=sys.stderr)
         return 2
     where = "the encrypted vault" if path == config_mod.config_dir() / "vault" else \
         "%s in plain text (no system keychain; owner-only file)" % path
-    print("Saved %s to %s. It is never shown in the UI." % (args.name, where))
+    print("Saved %s to %s. It is never shown in the UI." % (name, where))
     return 0
 
 
