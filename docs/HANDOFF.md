@@ -30,8 +30,9 @@ In-app updater (`updater.py`, `scripts/sign_release.py`, design in
 in the Windows download (`secret_window.py`). The owner ran `keygen`; the public key is in
 `update_key.py`. A tag builds a draft; the owner publishes it with
 `python scripts/sign_release.py sign vX.Y.Z[-beta]`. Still untried: a complete signed update
-(needs a second signed release) and the key window in the packaged exe (on 2026-11-30 a Windows
-application control policy on the owner's PC blocked a PR build; it was not worked around).
+(needs a second signed release). The key window passed in the packaged exe with script-typed
+fake input on 2026-11-30, after the owner turned Smart App Control off; earlier that day a Windows
+application control policy had blocked a PR build (it was not worked around).
 `omnimonitor setup` and `deps install` also read from a console and are untested in the exe.
 
 ## Done (0.6.1-beta)
