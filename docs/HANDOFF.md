@@ -24,13 +24,15 @@ Cursor's sign-in pages. The pages were driven in Edge with no console errors.
 3. Grok CLI, Gemini CLI and API keys, if/when available: turn on, run `omnimonitor verify`, read
    only the scrubbed output, then add passing ids to `catalog.LIVE_VERIFIED`.
 
-## Since 0.6.1-beta (not released)
+## 0.7.0-beta (prepared; check GitHub Releases to see whether it is out)
 In-app updater (`updater.py`, `scripts/sign_release.py`, design in
-`docs/superpowers/specs/2026-11-27-in-app-updater-design.md`). Before the first release that
-has it, the owner runs `python scripts/sign_release.py keygen` and `update_key.py` gets
-committed; with no key the app only gives notice. A real in-app update can first be tried
-between two signed releases that include the updater. Open bug: the typed `secrets set`
-prompt doesn't work in the Windows `omnimonitor.exe`.
+`docs/superpowers/specs/2026-11-27-in-app-updater-design.md`) and a fix for typed `secrets set`
+in the Windows download (`secret_window.py`). The owner ran `keygen`; the public key is in
+`update_key.py`. A tag builds a draft; the owner publishes it with
+`python scripts/sign_release.py sign vX.Y.Z[-beta]`. Still untried: a complete signed update
+(needs a second signed release) and the key window in the packaged exe (on 2026-11-30 a Windows
+application control policy on the owner's PC blocked a PR build; it was not worked around).
+`omnimonitor setup` and `deps install` also read from a console and are untested in the exe.
 
 ## Done (0.6.1-beta)
 Alert repeats and other runtime fixes; run-out estimates for plan limits, reset notices and
