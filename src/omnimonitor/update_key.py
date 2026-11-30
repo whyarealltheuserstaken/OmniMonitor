@@ -4,4 +4,4 @@
 While this is empty the app only says that a newer version exists; it installs nothing.
 """
 
-PUBLIC_KEYS: tuple = ()
+PUBLIC_KEYS: tuple = ("dG025toFx6gz50Le/PsNsvECNstZ7CqriDviY4OdcpM=",)
