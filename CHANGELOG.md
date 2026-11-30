@@ -12,6 +12,10 @@ All notable changes to this project are documented here. The format follows
   publisher's key; other installs get a link. New command: `omnimonitor update`.
 - Releases are now created as drafts and published by `scripts/sign_release.py`.
 
+### Fixed
+- **Windows download: typing a key into `secrets set` didn't work** (it exited silently or hung,
+  and saved nothing). It now opens its own small window to paste into. Piping works as before.
+
 ## [0.6.1-beta] - 2026-11-27
 
 Beta / prerelease. See [release notes](docs/release-notes/v0.6.1-beta.md).
