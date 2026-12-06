@@ -202,8 +202,8 @@
       rows.appendChild(o);
     }
     if ((gs.gaps || []).length) {
-      var gap = el("div", "gs-row");
-      gap.appendChild(el("div", "gs-h")).appendChild(el("span", "n", "Why some figures are missing"));
+      var gap = el("details", "gs-row gs-gaps");
+      gap.appendChild(el("summary", "gs-h", "Why some figures are missing (" + gs.gaps.length + ")"));
       (gs.gaps || []).forEach(function (g) {
         gap.appendChild(el("div", "gs-why", g.text));
       });

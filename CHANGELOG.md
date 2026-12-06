@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- **UI redesign, first pass.** A shared design system (design.css) following Apple's Human Interface Guidelines: grouped surfaces, system-style colours and type scale, segmented controls, source-list sidebar, visible focus, reduced-motion and high-contrast support. The dashboard, mini view, settings and setup pages use it. The default accent colour is now Apple blue (#0a84ff); saved colours are unchanged.
+
 ## [0.7.0-beta] - 2026-11-30
 
 Beta / prerelease. See [release notes](docs/release-notes/v0.7.0-beta.md).
