@@ -13,21 +13,11 @@
     ["mini", "mini", "Mini view"]
   ];
   var CSS =
-    "body.app{display:flex;min-height:100vh}" +
-    ".side{width:200px;flex:0 0 200px;position:sticky;top:0;height:100vh;padding:22px 12px;" +
-    "border-right:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:2px}" +
-    ".side .brand{font-weight:650;font-size:15px;padding:0 10px 14px}" +
-    ".side .brand small{display:block;color:var(--mut);font-weight:400;font-size:11.5px}" +
-    ".side a{color:var(--fg);text-decoration:none;padding:7px 10px;border-radius:8px;font-size:13.5px}" +
-    ".side a:hover{background:var(--chip)}.side a.on{background:var(--chipon);font-weight:600}" +
-    ".side .sp{flex:1}.side .ft{color:var(--mut);font-size:11px;padding:8px 10px}" +
-    "body.app main{flex:1;max-width:1100px}" +
-    "body.app nav.links a[href='settings'],body.app nav.links a[href='mini'],body.app nav.links a[href='./']{display:none}" +
     ".chart svg{width:100%;height:auto;display:block}.chart .ax{fill:var(--mut);font-size:10px}" +
     ".chart rect.b{fill:var(--accent)}.chart rect.b:hover{fill:var(--g4)}" +
     ".legend2{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);margin-top:8px}" +
     ".legend2 i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}" +
-    "@media (max-width:760px){.side{display:none}}";
+    "";
 
   function shell(active) {
     var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);

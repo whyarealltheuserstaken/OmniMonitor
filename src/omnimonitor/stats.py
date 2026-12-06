@@ -334,7 +334,7 @@ def _extras(out, events, billing, cfg, now, tz, snapshots, tools, no_data, is_de
     out["personal"] = {"display_name": str(cfg.get("display_name") or "")[:40],
                        "theme": cfg.get("theme") if cfg.get("theme") in (
                            "dark", "light", "auto") else "dark",
-                       "accent_color": cfg.get("accent_color") or "#2a8bd8",
+                       "accent_color": cfg.get("accent_color") or "#0a84ff",
                        "hidden_cards": [c for c in (cfg.get("hidden_cards") or [])
                                         if isinstance(c, str)]}
     from omnimonitor.grok_suite import build_grok_suite

@@ -139,7 +139,7 @@
     if (isSuite) {
       var cur = (s.suite_colors || {})[item.id];
       var own = box(!!cur, "data-usecolor", item.id, "own colour ");
-      var col = el("input"); col.type = "color"; col.value = cur || s.accent_color || "#2a8bd8";
+      var col = el("input"); col.type = "color"; col.value = cur || s.accent_color || "#0a84ff";
       col.setAttribute("data-color", item.id); col.setAttribute("aria-label", item.name + " colour");
       col.addEventListener("input", function () { own.querySelector("input").checked = true; });
       where.appendChild(own); where.appendChild(col);

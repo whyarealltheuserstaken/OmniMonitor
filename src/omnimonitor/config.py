@@ -82,7 +82,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "icon_text": True,                      # macOS menu bar: show "79%" next to the ring
     "mini_on_top": False,                   # mini window floats above other windows
     "theme": "dark",                        # dark | light | auto
-    "accent_color": "#2a8bd8",
+    "accent_color": "#0a84ff",
     "display_name": "",
     "hidden_cards": [],                     # e.g. ["projects", "cost"]
     # ---- 0.3.0: more providers (all opt-in; see docs/providers.md) ---------------------

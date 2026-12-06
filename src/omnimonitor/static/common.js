@@ -50,7 +50,7 @@
     var theme = p.theme || "dark";
     if (theme === "auto") theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
     document.body.classList.toggle("light", theme === "light");
-    var acc = hexOk(p.accent_color) ? p.accent_color : "#2a8bd8", s = document.body.style;
+    var acc = hexOk(p.accent_color) ? p.accent_color : "#0a84ff", s = document.body.style;
     s.setProperty("--accent", acc);
     s.setProperty("--g1", mix(acc, theme === "light" ? 0.7 : -0.6));
     s.setProperty("--g2", mix(acc, theme === "light" ? 0.4 : -0.3));

@@ -180,6 +180,8 @@ class StatsServer:
                 try:
                     if rel in PAGES:
                         return self._send(200, _static(PAGES[rel]), "text/html; charset=utf-8")
+                    if rel == "design.css":
+                        return self._send(200, _static(rel), "text/css; charset=utf-8")
                     if rel in SCRIPTS:
                         return self._send(200, _static(rel),
                                           "application/javascript; charset=utf-8")
