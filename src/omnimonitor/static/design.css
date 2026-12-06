@@ -172,3 +172,39 @@ body.app nav.links a[href='settings'], body.app nav.links a[href='mini'], body.a
 }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } }
 @media (prefers-contrast:more) { :root, body.light { --line:currentColor; } .card { box-shadow:0 0 0 1px var(--line); } }
+
+/* Form controls (HIG: 28px pointer targets, clear focus, accent-tinted selection) */
+input[type=text], input[type=number], input[type=password], select, textarea {
+  background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:var(--r-ctl);
+  padding:4px 10px; min-height:28px; font:inherit; width:100%; }
+select { appearance:none; padding-right:28px; cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);
+  background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%; background-size:5px 5px; background-repeat:no-repeat; }
+textarea { min-height:120px; font-family:var(--mono); font-size:12px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline:none; border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+input[type=color] { width:48px; height:28px; padding:2px; border:1px solid var(--line); border-radius:6px; background:none; cursor:pointer; }
+input[type=checkbox], input[type=radio] { accent-color:var(--accent); width:15px; height:15px; margin:0; }
+button { background:var(--chip); color:var(--fg); border:0; border-radius:var(--r-ctl); padding:4px 12px;
+  min-height:28px; cursor:pointer; font:inherit; font-size:13px; }
+button:hover { background:var(--chipon); }
+button.primary { background:var(--accent); color:#fff; font-weight:600; padding:5px 18px; }
+button.primary:hover { filter:brightness(1.1); background:var(--accent); }
+button:disabled, button.primary[disabled] { opacity:.45; cursor:default; filter:none; }
+@media (pointer:coarse) { input[type=text], input[type=number], select, button { min-height:44px; } }
+
+/* Disclosure */
+details > summary { cursor:pointer; list-style:none; }
+details > summary::-webkit-details-marker { display:none; }
+details > summary::before { content:"\25B8"; display:inline-block; width:14px; color:var(--mut); transition:transform .15s; }
+details[open] > summary::before { transform:rotate(90deg); }
+.gs-gaps > summary { font-weight:600; justify-content:flex-start; }
+.gs-gaps[open] > summary { margin-bottom:var(--s2); }
+/* Form layout helpers */
+.checks label { display:inline-flex; gap:6px; align-items:center; margin:0 14px 6px 0; }
+.err-t { color:var(--bad); font-size:12px; margin-top:4px; }
+.actions { display:flex; gap:10px; align-items:center; margin-top:16px; }
+.ro { font-family:var(--mono); font-size:12px; color:var(--mut); }
+body.light .side a, body.light nav.links a { color:var(--fg); }
+body.light .side a.on { color:#fff; }
+.gs-detail .na, .gs-h .na, .gs-why .na { font-size:inherit; }
