@@ -68,7 +68,11 @@ AI tools. OmniMonitor copies **no code, text, icons or images** from it. Everyth
 Python re-implementation of the ideas. See [docs/inspiration-notes.md](docs/inspiration-notes.md)
 for what we adopted, what we built differently and why.
 
-## What's new in 0.7.0-beta
+## What's new in 0.8.0-beta
+
+A visual redesign of every page, following Apple's Human Interface Guidelines: one shared design system, light and dark modes, new form controls, and a tidier Grok suite card. The default accent colour is now Apple blue; colours you saved are kept. See the [release notes](docs/release-notes/v0.8.0-beta.md).
+
+### Earlier: 0.7.0-beta
 
 Adds an in-app updater (one click on the Windows download, a download link elsewhere) and fixes
 typing API keys into the Windows download. From 0.6.1-beta or older, install this one by hand.
