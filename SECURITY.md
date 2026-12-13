@@ -36,6 +36,24 @@ keyring, logs, exports, or Report a problem. Other apps' tokens are not read. Se
 dashboard endpoints are unofficial; a failure is shown as "not available" and is not turned into
 a number. There is no telemetry.
 
+## Verifying a download
+
+Every release file is built by GitHub Actions from a tagged commit of this repository, and the
+build publishes signed **provenance** (SLSA, via Sigstore) for each file. Provenance shows which
+repository, workflow and commit produced a file, so a copy rebuilt or altered elsewhere will not
+verify. With the [GitHub CLI](https://cli.github.com/):
+
+```
+gh attestation verify <downloaded-file> -R whyarealltheuserstaken/OmniMonitor
+```
+
+A list of the Python dependencies in each build is attached as omnimonitor-sbom.cdx.json
+(CycloneDX). SHA256SUMS.txt lists every file's checksum. The in-app updater separately
+requires a signature from the publisher's key before it installs anything.
+
+Not yet in place: the Windows download is not Authenticode-signed and the macOS app is not
+notarized (the OS will warn). Provenance is not a substitute for those; see Known limitations.
+
 ## Known limitations
 
 - On Windows, chmod 600 is a no-op. The files rely on the per-user `%APPDATA%` ACLs.
