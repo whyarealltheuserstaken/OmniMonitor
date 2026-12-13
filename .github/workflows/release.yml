@@ -134,7 +134,9 @@ jobs:
             "$MB" net-check | grep -q "CA bundle: certifi"
             hdiutil detach "$M"
           elif [ "${{ runner.os }}" = "Windows" ]; then
-            unzip -q "${{ matrix.asset }}.zip" -d "$T"; B="$T/omnimonitor.exe"
+            # the Windows runner image no longer ships unzip in Git Bash
+            powershell -NoProfile -Command "Expand-Archive -LiteralPath '${{ matrix.asset }}.zip' -DestinationPath '$(cygpath -w "$T")' -Force"
+            B="$T/omnimonitor.exe"
           else
             tar -C "$T" -xzf "${{ matrix.asset }}.tar.gz"; B="$T/omnimonitor"
             # AppImage (runners have no FUSE: extract-and-run)
