@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Security
+- Release builds now publish signed build provenance (SLSA, Sigstore) for every file and a CycloneDX SBOM; see SECURITY.md for how to verify. Workflow actions are pinned to commit hashes (Dependabot keeps them current) and the release workflow's write permissions are limited to the release job.
+
 ## [0.8.0-beta] - 2026-12-08
 
 Beta / prerelease. See [release notes](docs/release-notes/v0.8.0-beta.md).

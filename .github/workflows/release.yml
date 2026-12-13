@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # to create the GitHub Release
+  contents: read   # least privilege; only the release job may write
 
 jobs:
   build:
@@ -31,8 +31,8 @@ jobs:
             asset: omnimonitor-linux-x86_64
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       # cryptography may ship no Intel macOS wheel, so pip compiles it. Linked dynamically it
@@ -134,7 +134,9 @@ jobs:
             "$MB" net-check | grep -q "CA bundle: certifi"
             hdiutil detach "$M"
           elif [ "${{ runner.os }}" = "Windows" ]; then
-            unzip -q "${{ matrix.asset }}.zip" -d "$T"; B="$T/omnimonitor.exe"
+            # the Windows runner image no longer ships unzip in Git Bash
+            powershell -NoProfile -Command "Expand-Archive -LiteralPath '${{ matrix.asset }}.zip' -DestinationPath '$(cygpath -w "$T")' -Force"
+            B="$T/omnimonitor.exe"
           else
             tar -C "$T" -xzf "${{ matrix.asset }}.tar.gz"; B="$T/omnimonitor"
             # AppImage (runners have no FUSE: extract-and-run)
@@ -218,7 +220,7 @@ jobs:
             echo "app window smoke OK"
           fi
           ls -la ${{ matrix.asset }}.*
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ${{ matrix.asset }}
           path: ${{ matrix.asset }}.*
@@ -227,19 +229,37 @@ jobs:
     needs: build
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+    permissions:
+      contents: write       # create the draft GitHub Release
+      id-token: write       # keyless Sigstore signing (OIDC)
+      attestations: write   # store the build provenance
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Tag must match the package version
         run: |
           V=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' src/omnimonitor/__init__.py)
           [ "v$V" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != v$V"; exit 1; }
           test -s "docs/release-notes/$GITHUB_REF_NAME.md"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: artifacts
           merge-multiple: true
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: SBOM (CycloneDX, Python dependencies)
+        run: |
+          python -m venv sbomenv
+          sbomenv/bin/pip install --quiet . cyclonedx-bom
+          sbomenv/bin/cyclonedx-py environment sbomenv --of JSON \
+            -o artifacts/omnimonitor-sbom.cdx.json
       - run: (cd artifacts && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
-      - uses: softprops/action-gh-release@v2
+      # Signed, public build provenance (SLSA, in-toto) tying each file to this repository,
+      # this workflow and this commit. Verify with: gh attestation verify <file> -R <owner>/<repo>
+      - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
+        with:
+          subject-path: artifacts/*
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           files: artifacts/*
           body_path: docs/release-notes/${{ github.ref_name }}.md
